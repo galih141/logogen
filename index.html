@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logo & Mascot Prompt Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --surface: #181818;
+    --surface2: #222222;
+    --border: #2e2e2e;
+    --border-light: #3a3a3a;
+    --text: #f0ede8;
+    --text-muted: #888580;
+    --text-hint: #555250;
+    --accent: #E8593C;
+    --accent-hover: #d44d31;
+    --accent-dim: rgba(232,89,60,0.12);
+    --green: #3ecf8e;
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Syne', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 32px 24px 64px;
+  }
+
+  /* Header */
+  .header {
+    max-width: 960px;
+    margin: 0 auto 32px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .header-left {}
+  .header-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .header-title {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .header-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  .version-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border-light);
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Main layout */
+  .main {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .card-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-hint);
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Mode switcher */
+  .mode-row {
+    display: flex;
+    gap: 6px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 4px;
+  }
+  .mode-btn {
+    flex: 1;
+    padding: 7px 6px;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    border: none;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .mode-btn.active {
+    background: var(--accent);
+    color: #fff;
+  }
+  .mode-btn:not(.active):hover { color: var(--text); }
+
+  /* Textarea */
+  textarea {
+    width: 100%;
+    min-height: 200px;
+    resize: vertical;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    padding: 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  textarea::placeholder { color: var(--text-hint); font-family: 'DM Mono', monospace; }
+  textarea:focus { border-color: var(--border-light); }
+
+  .count-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: -8px;
+  }
+  .count-text { font-size: 11px; color: var(--text-hint); }
+  .count-num { font-family: 'DM Mono', monospace; color: var(--accent); font-size: 11px; }
+
+  /* Form fields */
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+
+  select, input[type="text"] {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.15s;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23555250' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 28px;
+  }
+  select:focus, input[type="text"]:focus { border-color: var(--border-light); }
+  input[type="text"] { background-image: none; padding-right: 10px; cursor: text; }
+  input[type="text"]::placeholder { color: var(--text-hint); }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  .custom-input { display: none; margin-top: 4px; }
+  .custom-input.show { display: block; }
+
+  /* Divider */
+  .divider { border: none; border-top: 1px solid var(--border); }
+
+  /* Section heading inside right col */
+  .section-head {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-hint);
+    margin-bottom: 2px;
+  }
+
+  /* Fields groups */
+  .logo-fields, .mascot-fields { display: flex; flex-direction: column; gap: 10px; }
+  .mascot-fields { display: none; }
+
+  /* Generate button */
+  .gen-btn {
+    width: 100%;
+    padding: 13px;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .gen-btn:hover { background: var(--accent-hover); }
+  .gen-btn:active { transform: scale(0.98); }
+
+  /* Output */
+  .output-area { display: none; flex-direction: column; gap: 8px; }
+  .output-area.show { display: flex; }
+
+  .output-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--text);
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+  .output-box::-webkit-scrollbar { width: 4px; }
+  .output-box::-webkit-scrollbar-track { background: transparent; }
+  .output-box::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 2px; }
+
+  .copy-btn {
+    width: 100%;
+    padding: 9px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .copy-btn:hover { background: var(--surface2); color: var(--text); }
+  .copy-btn.copied { border-color: var(--green); color: var(--green); }
+
+  /* Footer */
+  .footer {
+    max-width: 960px;
+    margin: 32px auto 0;
+    font-size: 11px;
+    color: var(--text-hint);
+    text-align: center;
+  }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    body { padding: 20px 16px 48px; }
+    .main { grid-template-columns: 1fr; }
+    .header { flex-direction: column; align-items: flex-start; }
+    .grid2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <div class="header-eyebrow">Prompt Generator v2</div>
+    <div class="header-title">Logo &amp; Mascot Studio</div>
+    <div class="header-sub">Configure your style parameters, paste brand names, generate prompts.</div>
+  </div>
+  <div class="version-badge">v2.0 — standalone</div>
+</div>
+
+<div class="main">
+
+  <!-- LEFT: Brand list -->
+  <div class="card">
+    <div class="card-label">Brand list</div>
+
+    <div class="field">
+      <label>Brand / project names — one per line</label>
+      <textarea id="brand-list" placeholder="Kopi Nusantara
+BakuBot
+Garudify
+WaveCart"></textarea>
+      <div class="count-row">
+        <span class="count-num" id="brand-count">0 brands</span>
+        <span class="count-text">Works best with 1–20 per batch</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Mode</label>
+      <div class="mode-row">
+        <button class="mode-btn active" onclick="setMode('logo', this)">Logo</button>
+        <button class="mode-btn" onclick="setMode('mascot', this)">Mascot</button>
+        <button class="mode-btn" onclick="setMode('both', this)">Logo + Mascot</button>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="field">
+      <label>Industry / context</label>
+      <select id="industry" onchange="toggleCustom('industry', this)">
+        <option>General / any</option>
+        <option>Tech &amp; software</option>
+        <option>Food &amp; beverage</option>
+        <option>Fashion &amp; beauty</option>
+        <option>Finance &amp; banking</option>
+        <option>Health &amp; wellness</option>
+        <option>Education</option>
+        <option>Sports &amp; fitness</option>
+        <option>Creative &amp; media</option>
+        <option>Gaming</option>
+        <option>Real estate</option>
+        <option>Travel &amp; hospitality</option>
+        <option>E-commerce &amp; retail</option>
+        <option value="__other__">Other — type your own</option>
+      </select>
+      <div class="custom-input" id="industry-custom">
+        <input type="text" placeholder="Describe the industry...">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Brand personality</label>
+      <select id="personality" onchange="toggleCustom('personality', this)">
+        <option>Professional &amp; trustworthy</option>
+        <option>Playful &amp; fun</option>
+        <option>Bold &amp; energetic</option>
+        <option>Calm &amp; approachable</option>
+        <option>Luxurious &amp; premium</option>
+        <option>Innovative &amp; futuristic</option>
+        <option>Friendly &amp; community-driven</option>
+        <option>Rugged &amp; adventurous</option>
+        <option>Minimal &amp; refined</option>
+        <option value="__other__">Other — type your own</option>
+      </select>
+      <div class="custom-input" id="personality-custom">
+        <input type="text" placeholder="Describe the brand personality...">
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="field">
+      <label>Extra quality tags</label>
+      <select id="quality" onchange="toggleCustom('quality', this)">
+        <option>vector art, clean lines, scalable, professional, high fidelity</option>
+        <option>ultra detailed, sharp render, 4K quality, professional design asset</option>
+        <option>Adobe Illustrator style, print-ready, crisp edges</option>
+        <option>sticker-ready, thick outline, no background, high contrast</option>
+        <option value="__other__">Other — type your own</option>
+      </select>
+      <div class="custom-input" id="quality-custom">
+        <input type="text" placeholder="Add custom quality tags...">
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Style parameters -->
+  <div class="card">
+    <div class="card-label" id="right-label">Style parameters — logo</div>
+
+    <!-- LOGO FIELDS -->
+    <div class="logo-fields" id="logo-fields">
+      <div class="field">
+        <label>Logo type</label>
+        <select id="logo-type" onchange="toggleCustom('logo-type', this)">
+          <option>Wordmark — brand name as styled text only</option>
+          <option>Lettermark — initials or abbreviation</option>
+          <option>Pictorial mark — icon or symbol only</option>
+          <option selected>Combination mark — icon + wordmark</option>
+          <option>Emblem / badge — icon enclosed in a shape</option>
+          <option>Abstract mark — non-literal geometric form</option>
+          <option value="__other__">Other — type your own</option>
+        </select>
+        <div class="custom-input" id="logo-type-custom">
+          <input type="text" placeholder="Describe the logo type...">
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label>Visual style</label>
+          <select id="vstyle" onchange="toggleCustom('vstyle', this)">
+            <option>Minimalist flat</option>
+            <option selected>Clean modern</option>
+            <option>Bold graphic</option>
+            <option>Vintage &amp; retro</option>
+            <option>Luxury &amp; elegant</option>
+            <option>Geometric tech</option>
+            <option>Organic &amp; hand-drawn</option>
+            <option>Playful &amp; cartoon</option>
+            <option>Corporate &amp; formal</option>
+            <option value="__other__">Other — type your own</option>
+          </select>
+          <div class="custom-input" id="vstyle-custom">
+            <input type="text" placeholder="Describe the visual style...">
+          </div>
+        </div>
+        <div class="field">
+          <label>Shape language</label>
+          <select id="shape" onchange="toggleCustom('shape', this)">
+            <option selected>Geometric &amp; structured</option>
+            <option>Rounded &amp; soft</option>
+            <option>Angular &amp; sharp</option>
+            <option>Circular / radial</option>
+            <option>Symmetrical</option>
+            <option>Asymmetric &amp; dynamic</option>
+            <option>Organic &amp; fluid</option>
+            <option value="__other__">Other — type your own</option>
+          </select>
+          <div class="custom-input" id="shape-custom">
+            <input type="text" placeholder="Describe the shape language...">
+          </div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label>Color palette</label>
+          <select id="color" onchange="toggleCustom('color', this)">
+            <option selected>Vibrant &amp; bold</option>
+            <option>Monochrome black &amp; white</option>
+            <option>Muted earthy tones</option>
+            <option>Cool blues &amp; greens</option>
+            <option>Warm reds &amp; oranges</option>
+            <option>Pastel &amp; soft</option>
+            <option>Dark &amp; moody</option>
+            <option>Neon &amp; electric</option>
+            <option>Gold &amp; luxury</option>
+            <option>Duotone two-color</option>
+            <option value="__other__">Other — type your own</option>
+          </select>
+          <div class="custom-input" id="color-custom">
+            <input type="text" placeholder="e.g. deep navy + gold accent">
+          </div>
+        </div>
+        <div class="field">
+          <label>Typeface tone</label>
+          <select id="typeface" onchange="toggleCustom('typeface', this)">
+            <option selected>Clean sans-serif</option>
+            <option>Bold condensed sans</option>
+            <option>Geometric sans</option>
+            <option>Classic serif</option>
+            <option>Slab serif</option>
+            <option>Script &amp; handwritten</option>
+            <option>Display &amp; decorative</option>
+            <option>Monospace / tech</option>
+            <option>No text — icon only</option>
+            <option value="__other__">Other — type your own</option>
+          </select>
+          <div class="custom-input" id="typeface-custom">
+            <input type="text" placeholder="Describe the typeface...">
+          </div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label>Finish &amp; texture</label>
+          <select id="finish" onchange="toggleCustom('finish', this)">
+            <option selected>Flat vector — no texture</option>
+            <option>Subtle depth / 2.5D</option>
+            <option>Embossed / engraved look</option>
+            <option>Rough &amp; textured grain</option>
+            <option>Stamp &amp; distressed ink</option>
+            <option>Metallic sheen</option>
+            <option value="__other__">Other — type your own</option>
+          </select>
+          <div class="custom-input" id="finish-custom">
+            <input type="text" placeholder="Describe the finish...">
+          </div>
+        </div>
+        <div class="field">
+          <label>Background</label>
+          <select id="bg" onchange="toggleCustom('bg', this)">
+            <option selected>Transparent PNG</option>
+            <option>White background</option>
+            <option>Black background</option>
+            <option>Dark card mockup</option>
+            <option>Brand color background</option>
+            <option value="__other__">Other — type your own</option>
+          </select>
+          <div class="custom-input" id="bg-custom">
+            <input type="text" placeholder="Describe the background...">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MASCOT FIELDS -->
+    <div class="mascot-fields" id="mascot-fields">
+      <div class="field">
+        <label>Mascot type</label>
+        <select id="mascot-type" onchange="toggleCustom('mascot-type', this)">
+          <option selected>Animal — stylized creature</option>
+          <option>Human character</option>
+          <option>Robot / android</option>
+          <option>Monster &amp; creature</option>
+          <option>Object brought to life</option>
+          <option>Mythical / fantasy being</option>
+          <option>Abstract shape character</option>
+          <option value="__other__">Other — type your own</option>
+        </select>
+        <div class="custom-input" id="mascot-type-custom">
+          <input type="text" placeholder="Describe the mascot type...">
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label>Art style</label>
+          <select id="mascot-artstyle" onchange="toggleCustom('mascot-artstyle', this)">
+            <option selected>Flat cartoon</option>
+            <option>Chibi / super-deformed</option>
+            <option>Bold line art</option>
+            <option>Pixel art</option>
+            <option>3D rendered look</option>
+            <option>Hand-drawn sketch</option>
+            <option>Pop art style</option>
+            <option>Sticker / badge art</option>
+            <option value="__other__">Other — type your own</option>
+          </select>
+          <div class="custom-input" id="mascot-artstyle-custom">
+            <input type="text" placeholder="Describe the art style...">
+          </div>
+        </div>
+        <div class="field">
+          <label>Expression &amp; pose</label>
+          <select id="mascot-pose" onchange="toggleCustom('mascot-pose', this)">
+            <option selected>Friendly wave</option>
+            <option>Confident &amp; heroic stance</option>
+            <option>Playful jump</option>
+            <option>Thinking / curious</option>
+            <option>Thumbs up</option>
+            <option>Running / dynamic action</option>
+            <option>Neutral front-facing</option>
+            <option>Winking &amp; smiling</option>
+            <option value="__other__">Other — type your own</option>
+          </select>
+          <div class="custom-input" id="mascot-pose-custom">
+            <input type="text" placeholder="Describe the pose or expression...">
+          </div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label>Color mood</label>
+          <select id="mascot-color" onchange="toggleCustom('mascot-color', this)">
+            <option selected>Vibrant &amp; bold</option>
+            <option>Soft &amp; pastel</option>
+            <option>Monochrome</option>
+            <option>Warm earth tones</option>
+            <option>Cool blues &amp; purples</option>
+            <option>Neon &amp; electric</option>
+            <option value="__other__">Other — type your own</option>
+          </select>
+          <div class="custom-input" id="mascot-color-custom">
+            <input type="text" placeholder="e.g. orange with dark navy outline">
+          </div>
+        </div>
+        <div class="field">
+          <label>Background</label>
+          <select id="mascot-bg" onchange="toggleCustom('mascot-bg', this)">
+            <option selected>Transparent PNG</option>
+            <option>White background</option>
+            <option>Circular badge frame</option>
+            <option>Dark background</option>
+            <option>Brand color fill</option>
+            <option value="__other__">Other — type your own</option>
+          </select>
+          <div class="custom-input" id="mascot-bg-custom">
+            <input type="text" placeholder="Describe the background...">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <button class="gen-btn" onclick="generate()">Generate prompts →</button>
+
+    <div class="output-area" id="output-area">
+      <div class="output-box" id="output-box"></div>
+      <button class="copy-btn" id="copy-btn" onclick="copyOutput()">Copy to clipboard</button>
+    </div>
+  </div>
+</div>
+
+<div class="footer">Logo &amp; Mascot Prompt Generator — works offline, no dependencies required.</div>
+
+<script>
+  let currentMode = 'logo';
+
+  function setMode(m, btn) {
+    currentMode = m;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const lf = document.getElementById('logo-fields');
+    const mf = document.getElementById('mascot-fields');
+    const lbl = document.getElementById('right-label');
+
+    if (m === 'logo') {
+      lf.style.display = 'flex'; mf.style.display = 'none';
+      lbl.textContent = 'Style parameters — logo';
+    } else if (m === 'mascot') {
+      lf.style.display = 'none'; mf.style.display = 'flex';
+      lbl.textContent = 'Style parameters — mascot';
+    } else {
+      lf.style.display = 'flex'; mf.style.display = 'flex';
+      lbl.textContent = 'Style parameters — logo + mascot';
+    }
+  }
+
+  function toggleCustom(id, sel) {
+    const div = document.getElementById(id + '-custom');
+    if (!div) return;
+    div.classList.toggle('show', sel.value === '__other__');
+  }
+
+  function getVal(id) {
+    const sel = document.getElementById(id);
+    if (!sel) return '';
+    if (sel.value === '__other__') {
+      const inp = document.getElementById(id + '-custom');
+      return inp ? (inp.querySelector('input').value.trim() || '[custom]') : '[custom]';
+    }
+    return sel.value;
+  }
+
+  document.getElementById('brand-list').addEventListener('input', function () {
+    const lines = this.value.split('\n').map(l => l.trim()).filter(Boolean);
+    const n = lines.length;
+    document.getElementById('brand-count').textContent = n + (n === 1 ? ' brand' : ' brands');
+  });
+
+  function buildLogoPrompt(brand) {
+    const industry = getVal('industry');
+    const ctx = industry === 'General / any' ? '' : ` for ${industry} industry`;
+    return `Logo design for "${brand}"${ctx}. Brand personality: ${getVal('personality')}. Logo type: ${getVal('logo-type')}. Visual style: ${getVal('vstyle')}. Shape language: ${getVal('shape')}. Color palette: ${getVal('color')}. Typeface tone: ${getVal('typeface')}. Finish: ${getVal('finish')}. Background: ${getVal('bg')}. ${getVal('quality')}.`;
+  }
+
+  function buildMascotPrompt(brand) {
+    const industry = getVal('industry');
+    const ctx = industry === 'General / any' ? '' : ` for ${industry} brand`;
+    return `Mascot character for "${brand}"${ctx}. Brand personality: ${getVal('personality')}. Mascot type: ${getVal('mascot-type')}. Art style: ${getVal('mascot-artstyle')}. Expression & pose: ${getVal('mascot-pose')}. Color mood: ${getVal('mascot-color')}. Background: ${getVal('mascot-bg')}. ${getVal('quality')}.`;
+  }
+
+  function generate() {
+    const lines = document.getElementById('brand-list').value.split('\n').map(l => l.trim()).filter(Boolean);
+    if (!lines.length) { alert('Please enter at least one brand name.'); return; }
+
+    const results = lines.map(brand => {
+      const obj = { brand };
+      if (currentMode === 'logo' || currentMode === 'both') obj.logo_prompt = buildLogoPrompt(brand);
+      if (currentMode === 'mascot' || currentMode === 'both') obj.mascot_prompt = buildMascotPrompt(brand);
+      return obj;
+    });
+
+    const json = JSON.stringify(results, null, 2);
+    const area = document.getElementById('output-area');
+    const box = document.getElementById('output-box');
+    area.classList.add('show');
+    box.textContent = json;
+  }
+
+  function copyOutput() {
+    const text = document.getElementById('output-box').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copy-btn');
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'Copy to clipboard';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+</script>
+</body>
+</html>
