@@ -19,7 +19,6 @@
     --text-hint: #555250;
     --accent: #E8593C;
     --accent-hover: #d44d31;
-    --accent-dim: rgba(232,89,60,0.12);
     --green: #3ecf8e;
     --radius: 10px;
     --radius-sm: 6px;
@@ -35,9 +34,8 @@
     padding: 32px 24px 64px;
   }
 
-  /* Header */
   .header {
-    max-width: 960px;
+    max-width: 1000px;
     margin: 0 auto 32px;
     display: flex;
     align-items: flex-end;
@@ -45,7 +43,6 @@
     gap: 16px;
     flex-wrap: wrap;
   }
-  .header-left {}
   .header-eyebrow {
     font-size: 11px;
     font-weight: 500;
@@ -65,6 +62,7 @@
     color: var(--text-muted);
     margin-top: 6px;
     line-height: 1.5;
+    max-width: 480px;
   }
   .version-badge {
     font-family: 'DM Mono', monospace;
@@ -76,9 +74,8 @@
     white-space: nowrap;
   }
 
-  /* Main layout */
   .main {
-    max-width: 960px;
+    max-width: 1000px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -86,7 +83,6 @@
     align-items: start;
   }
 
-  /* Cards */
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -104,9 +100,11 @@
     color: var(--text-hint);
     padding-bottom: 12px;
     border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
 
-  /* Mode switcher */
   .mode-row {
     display: flex;
     gap: 6px;
@@ -128,16 +126,11 @@
     cursor: pointer;
     transition: all 0.15s;
   }
-  .mode-btn.active {
-    background: var(--accent);
-    color: #fff;
-  }
+  .mode-btn.active { background: var(--accent); color: #fff; }
   .mode-btn:not(.active):hover { color: var(--text); }
 
-  /* Textarea */
   textarea {
     width: 100%;
-    min-height: 200px;
     resize: vertical;
     font-family: 'DM Mono', monospace;
     font-size: 13px;
@@ -152,23 +145,26 @@
   }
   textarea::placeholder { color: var(--text-hint); font-family: 'DM Mono', monospace; }
   textarea:focus { border-color: var(--border-light); }
+  #brand-list { min-height: 90px; }
+  #brand-story { min-height: 80px; }
+  #extra-prompt { min-height: 70px; }
 
-  .count-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: -8px;
-  }
+  .count-row { display: flex; justify-content: space-between; align-items: center; margin-top: -8px; }
   .count-text { font-size: 11px; color: var(--text-hint); }
   .count-num { font-family: 'DM Mono', monospace; color: var(--accent); font-size: 11px; }
 
-  /* Form fields */
   .field { display: flex; flex-direction: column; gap: 5px; }
   .field label {
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.04em;
     color: var(--text-muted);
+  }
+  .field-hint {
+    font-size: 10.5px;
+    color: var(--text-hint);
+    line-height: 1.5;
+    margin-top: -2px;
   }
 
   select, input[type="text"] {
@@ -200,24 +196,74 @@
   .custom-input { display: none; margin-top: 4px; }
   .custom-input.show { display: block; }
 
-  /* Divider */
   .divider { border: none; border-top: 1px solid var(--border); }
 
-  /* Section heading inside right col */
+  /* Personality tag chips */
+  .tag-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag-chip {
+    padding: 6px 12px;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid var(--border-light);
+    border-radius: 20px;
+    background: var(--surface2);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .tag-chip:hover { border-color: var(--accent); color: var(--text); }
+  .tag-chip.selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .tag-add-row { display: flex; gap: 6px; margin-top: 2px; }
+  .tag-add-row input { flex: 1; height: 32px; font-size: 12px; }
+  .tag-add-btn {
+    width: 32px; height: 32px;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    background: var(--surface2);
+    color: var(--text-muted);
+    font-size: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .tag-add-btn:hover { color: var(--accent); border-color: var(--accent); }
+  .selected-count { font-size: 10.5px; color: var(--text-hint); }
+
+  /* Color palette */
+  .palette-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .swatch-input-group { display: flex; align-items: center; gap: 6px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 4px 4px 4px 4px; flex: 1; min-width: 120px; }
+  .swatch-color { width: 26px; height: 26px; border-radius: 5px; border: 1px solid var(--border-light); cursor: pointer; padding: 0; background: none; flex-shrink: 0; }
+  .swatch-hex { border: none; background: transparent; height: 26px; font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text); width: 100%; outline: none; padding: 0 4px; }
+  .swatch-remove { background: none; border: none; color: var(--text-hint); cursor: pointer; font-size: 14px; padding: 0 4px; flex-shrink: 0; }
+  .swatch-remove:hover { color: var(--accent); }
+  .add-swatch-btn {
+    width: 36px; height: 36px;
+    border: 1px dashed var(--border-light);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-hint);
+    font-size: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .add-swatch-btn:hover { color: var(--accent); border-color: var(--accent); }
+
   .section-head {
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--text-hint);
-    margin-bottom: 2px;
   }
 
-  /* Fields groups */
   .logo-fields, .mascot-fields { display: flex; flex-direction: column; gap: 10px; }
   .mascot-fields { display: none; }
 
-  /* Generate button */
   .gen-btn {
     width: 100%;
     padding: 13px;
@@ -235,7 +281,6 @@
   .gen-btn:hover { background: var(--accent-hover); }
   .gen-btn:active { transform: scale(0.98); }
 
-  /* Output */
   .output-area { display: none; flex-direction: column; gap: 8px; }
   .output-area.show { display: flex; }
 
@@ -273,17 +318,17 @@
   .copy-btn:hover { background: var(--surface2); color: var(--text); }
   .copy-btn.copied { border-color: var(--green); color: var(--green); }
 
-  /* Footer */
+  .full-width-card { max-width: 1000px; margin: 16px auto 0; }
+
   .footer {
-    max-width: 960px;
+    max-width: 1000px;
     margin: 32px auto 0;
     font-size: 11px;
     color: var(--text-hint);
     text-align: center;
   }
 
-  /* Responsive */
-  @media (max-width: 640px) {
+  @media (max-width: 700px) {
     body { padding: 20px 16px 48px; }
     .main { grid-template-columns: 1fr; }
     .header { flex-direction: column; align-items: flex-start; }
@@ -294,26 +339,25 @@
 <body>
 
 <div class="header">
-  <div class="header-left">
-    <div class="header-eyebrow">Prompt Generator v2</div>
+  <div>
+    <div class="header-eyebrow">Prompt Generator v3</div>
     <div class="header-title">Logo &amp; Mascot Studio</div>
-    <div class="header-sub">Configure your style parameters, paste brand names, generate prompts.</div>
+    <div class="header-sub">Define the brand story, personality, and exact colors — then generate prompts ready to paste into your image tool.</div>
   </div>
-  <div class="version-badge">v2.0 — standalone</div>
+  <div class="version-badge">v3.0 — brand brief mode</div>
 </div>
 
 <div class="main">
 
-  <!-- LEFT: Brand list -->
+  <!-- LEFT: Brand info -->
   <div class="card">
-    <div class="card-label">Brand list</div>
+    <div class="card-label">Brand brief</div>
 
     <div class="field">
       <label>Brand / project names — one per line</label>
-      <textarea id="brand-list" placeholder="Kopi Nusantara
-BakuBot
-Garudify
-WaveCart"></textarea>
+      <textarea id="brand-list" placeholder="Solene Lab
+Kopi Nusantara
+BakuBot"></textarea>
       <div class="count-row">
         <span class="count-num" id="brand-count">0 brands</span>
         <span class="count-text">Works best with 1–20 per batch</span>
@@ -338,6 +382,7 @@ WaveCart"></textarea>
         <option>Tech &amp; software</option>
         <option>Food &amp; beverage</option>
         <option>Fashion &amp; beauty</option>
+        <option>Skincare &amp; cosmetics</option>
         <option>Finance &amp; banking</option>
         <option>Health &amp; wellness</option>
         <option>Education</option>
@@ -354,39 +399,32 @@ WaveCart"></textarea>
       </div>
     </div>
 
+    <hr class="divider">
+
     <div class="field">
-      <label>Brand personality</label>
-      <select id="personality" onchange="toggleCustom('personality', this)">
-        <option>Professional &amp; trustworthy</option>
-        <option>Playful &amp; fun</option>
-        <option>Bold &amp; energetic</option>
-        <option>Calm &amp; approachable</option>
-        <option>Luxurious &amp; premium</option>
-        <option>Innovative &amp; futuristic</option>
-        <option>Friendly &amp; community-driven</option>
-        <option>Rugged &amp; adventurous</option>
-        <option>Minimal &amp; refined</option>
-        <option value="__other__">Other — type your own</option>
-      </select>
-      <div class="custom-input" id="personality-custom">
-        <input type="text" placeholder="Describe the brand personality...">
+      <div class="card-label" style="border:none; padding:0;">
+        <span>Brand personality</span>
+        <span class="selected-count" id="tag-count">0 selected</span>
+      </div>
+      <div class="field-hint">Pick a few — they combine to shape the mood. Click to toggle.</div>
+      <div class="tag-grid" id="tag-grid">
+        <!-- populated by JS -->
+      </div>
+      <div class="tag-add-row">
+        <input type="text" id="custom-tag-input" placeholder="Add your own trait, e.g. Clinical" onkeypress="if(event.key==='Enter'){addCustomTag(); event.preventDefault();}">
+        <button class="tag-add-btn" onclick="addCustomTag()">+</button>
       </div>
     </div>
 
     <hr class="divider">
 
     <div class="field">
-      <label>Extra quality tags</label>
-      <select id="quality" onchange="toggleCustom('quality', this)">
-        <option>vector art, clean lines, scalable, professional, high fidelity</option>
-        <option>ultra detailed, sharp render, 4K quality, professional design asset</option>
-        <option>Adobe Illustrator style, print-ready, crisp edges</option>
-        <option>sticker-ready, thick outline, no background, high contrast</option>
-        <option value="__other__">Other — type your own</option>
-      </select>
-      <div class="custom-input" id="quality-custom">
-        <input type="text" placeholder="Add custom quality tags...">
+      <label>Color palette <span style="color:var(--text-hint); font-weight:400;">— exact hex codes</span></label>
+      <div class="field-hint">Pick colors or type hex codes directly. These drive the logo's mood more than any preset label.</div>
+      <div class="palette-row" id="palette-row">
+        <!-- populated by JS -->
       </div>
+      <button class="add-swatch-btn" id="add-swatch-btn" onclick="addSwatch()">+</button>
     </div>
   </div>
 
@@ -424,7 +462,18 @@ WaveCart"></textarea>
             <option>Geometric tech</option>
             <option>Organic &amp; hand-drawn</option>
             <option>Playful &amp; cartoon</option>
+            <option>Editorial &amp; clinical</option>
             <option>Corporate &amp; formal</option>
+            <option>Brutalist &amp; raw</option>
+            <option>Art deco</option>
+            <option>Y2K &amp; cybercore</option>
+            <option>Watercolor &amp; painterly</option>
+            <option>Line art &amp; monoline</option>
+            <option>Streetwear &amp; grunge</option>
+            <option>Nature-inspired &amp; botanical</option>
+            <option>Futuristic &amp; sci-fi</option>
+            <option>Hand-lettered &amp; artisanal</option>
+            <option>Swiss / international typographic</option>
             <option value="__other__">Other — type your own</option>
           </select>
           <div class="custom-input" id="vstyle-custom">
@@ -441,6 +490,14 @@ WaveCart"></textarea>
             <option>Symmetrical</option>
             <option>Asymmetric &amp; dynamic</option>
             <option>Organic &amp; fluid</option>
+            <option>Hexagonal &amp; modular</option>
+            <option>Negative space &amp; clever overlap</option>
+            <option>Linear &amp; monoline</option>
+            <option>Layered &amp; overlapping</option>
+            <option>Crest / shield-shaped</option>
+            <option>Spiral &amp; concentric</option>
+            <option>Faceted &amp; crystalline</option>
+            <option>Irregular &amp; freeform</option>
             <option value="__other__">Other — type your own</option>
           </select>
           <div class="custom-input" id="shape-custom">
@@ -451,35 +508,27 @@ WaveCart"></textarea>
 
       <div class="grid2">
         <div class="field">
-          <label>Color palette</label>
-          <select id="color" onchange="toggleCustom('color', this)">
-            <option selected>Vibrant &amp; bold</option>
-            <option>Monochrome black &amp; white</option>
-            <option>Muted earthy tones</option>
-            <option>Cool blues &amp; greens</option>
-            <option>Warm reds &amp; oranges</option>
-            <option>Pastel &amp; soft</option>
-            <option>Dark &amp; moody</option>
-            <option>Neon &amp; electric</option>
-            <option>Gold &amp; luxury</option>
-            <option>Duotone two-color</option>
-            <option value="__other__">Other — type your own</option>
-          </select>
-          <div class="custom-input" id="color-custom">
-            <input type="text" placeholder="e.g. deep navy + gold accent">
-          </div>
-        </div>
-        <div class="field">
           <label>Typeface tone</label>
           <select id="typeface" onchange="toggleCustom('typeface', this)">
             <option selected>Clean sans-serif</option>
             <option>Bold condensed sans</option>
+            <option>Bold condensed serif</option>
             <option>Geometric sans</option>
+            <option>Humanist sans</option>
             <option>Classic serif</option>
+            <option>Editorial serif</option>
             <option>Slab serif</option>
+            <option>Didone / high-contrast serif</option>
+            <option>Transitional serif</option>
+            <option>Condensed grotesk</option>
+            <option>Extended / wide sans</option>
             <option>Script &amp; handwritten</option>
+            <option>Calligraphic script</option>
             <option>Display &amp; decorative</option>
+            <option>Blackletter / gothic</option>
             <option>Monospace / tech</option>
+            <option>Retro display</option>
+            <option>Variable weight / fluid type</option>
             <option>No text — icon only</option>
             <option value="__other__">Other — type your own</option>
           </select>
@@ -487,9 +536,6 @@ WaveCart"></textarea>
             <input type="text" placeholder="Describe the typeface...">
           </div>
         </div>
-      </div>
-
-      <div class="grid2">
         <div class="field">
           <label>Finish &amp; texture</label>
           <select id="finish" onchange="toggleCustom('finish', this)">
@@ -499,25 +545,36 @@ WaveCart"></textarea>
             <option>Rough &amp; textured grain</option>
             <option>Stamp &amp; distressed ink</option>
             <option>Metallic sheen</option>
+            <option>Foil / holographic</option>
+            <option>Matte paper texture</option>
+            <option>Glossy &amp; reflective</option>
+            <option>Hand-painted brushstroke</option>
+            <option>Risograph / halftone print</option>
+            <option>Glass &amp; translucent</option>
+            <option>Neon glow</option>
+            <option>Chalk / pencil sketch texture</option>
+            <option>Woodcut / linocut print</option>
+            <option>Soft shadow &amp; subtle gradient</option>
             <option value="__other__">Other — type your own</option>
           </select>
           <div class="custom-input" id="finish-custom">
             <input type="text" placeholder="Describe the finish...">
           </div>
         </div>
-        <div class="field">
-          <label>Background</label>
-          <select id="bg" onchange="toggleCustom('bg', this)">
-            <option selected>Transparent PNG</option>
-            <option>White background</option>
-            <option>Black background</option>
-            <option>Dark card mockup</option>
-            <option>Brand color background</option>
-            <option value="__other__">Other — type your own</option>
-          </select>
-          <div class="custom-input" id="bg-custom">
-            <input type="text" placeholder="Describe the background...">
-          </div>
+      </div>
+
+      <div class="field">
+        <label>Background</label>
+        <select id="bg" onchange="toggleCustom('bg', this)">
+          <option selected>Transparent PNG</option>
+          <option>White background</option>
+          <option>Black background</option>
+          <option>Dark card mockup</option>
+          <option>Brand color background</option>
+          <option value="__other__">Other — type your own</option>
+        </select>
+        <div class="custom-input" id="bg-custom">
+          <input type="text" placeholder="Describe the background...">
         </div>
       </div>
     </div>
@@ -578,40 +635,46 @@ WaveCart"></textarea>
         </div>
       </div>
 
-      <div class="grid2">
-        <div class="field">
-          <label>Color mood</label>
-          <select id="mascot-color" onchange="toggleCustom('mascot-color', this)">
-            <option selected>Vibrant &amp; bold</option>
-            <option>Soft &amp; pastel</option>
-            <option>Monochrome</option>
-            <option>Warm earth tones</option>
-            <option>Cool blues &amp; purples</option>
-            <option>Neon &amp; electric</option>
-            <option value="__other__">Other — type your own</option>
-          </select>
-          <div class="custom-input" id="mascot-color-custom">
-            <input type="text" placeholder="e.g. orange with dark navy outline">
-          </div>
-        </div>
-        <div class="field">
-          <label>Background</label>
-          <select id="mascot-bg" onchange="toggleCustom('mascot-bg', this)">
-            <option selected>Transparent PNG</option>
-            <option>White background</option>
-            <option>Circular badge frame</option>
-            <option>Dark background</option>
-            <option>Brand color fill</option>
-            <option value="__other__">Other — type your own</option>
-          </select>
-          <div class="custom-input" id="mascot-bg-custom">
-            <input type="text" placeholder="Describe the background...">
-          </div>
+      <div class="field">
+        <label>Background</label>
+        <select id="mascot-bg" onchange="toggleCustom('mascot-bg', this)">
+          <option selected>Transparent PNG</option>
+          <option>White background</option>
+          <option>Circular badge frame</option>
+          <option>Dark background</option>
+          <option>Brand color fill</option>
+          <option value="__other__">Other — type your own</option>
+        </select>
+        <div class="custom-input" id="mascot-bg-custom">
+          <input type="text" placeholder="Describe the background...">
         </div>
       </div>
     </div>
 
     <hr class="divider">
+
+    <div class="field">
+      <label>Extra quality tags</label>
+      <select id="quality" onchange="toggleCustom('quality', this)">
+        <option>vector art, clean lines, scalable, professional, high fidelity</option>
+        <option>ultra detailed, sharp render, 4K quality, professional design asset</option>
+        <option>Adobe Illustrator style, print-ready, crisp edges</option>
+        <option>sticker-ready, thick outline, no background, high contrast</option>
+        <option value="__other__">Other — type your own</option>
+      </select>
+      <div class="custom-input" id="quality-custom">
+        <input type="text" placeholder="Add custom quality tags...">
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL WIDTH: Additional prompt + Generate -->
+  <div class="card full-width-card" style="grid-column: 1 / -1;">
+    <div class="card-label">Additional instructions</div>
+    <div class="field">
+      <label>Anything else to add? <span style="color:var(--text-hint); font-weight:400;">— optional, free text</span></label>
+      <textarea id="extra-prompt" placeholder="e.g. Include a dropper bottle silhouette as a subtle motif. Avoid anything that looks like a leaf. Keep negative space generous."></textarea>
+    </div>
 
     <button class="gen-btn" onclick="generate()">Generate prompts →</button>
 
@@ -627,6 +690,68 @@ WaveCart"></textarea>
 <script>
   let currentMode = 'logo';
 
+  // ---------- Personality tags ----------
+  const defaultTags = ['Clinical', 'Honest', 'Pared-back', 'Calm', 'Bold', 'Playful', 'Luxurious', 'Rugged', 'Friendly', 'Minimal', 'Energetic', 'Trustworthy'];
+  let selectedTags = new Set();
+
+  function renderTags() {
+    const grid = document.getElementById('tag-grid');
+    grid.innerHTML = '';
+    defaultTags.forEach(tag => {
+      const chip = document.createElement('div');
+      chip.className = 'tag-chip' + (selectedTags.has(tag) ? ' selected' : '');
+      chip.textContent = tag;
+      chip.onclick = () => toggleTag(tag);
+      grid.appendChild(chip);
+    });
+    document.getElementById('tag-count').textContent = selectedTags.size + ' selected';
+  }
+
+  function toggleTag(tag) {
+    if (selectedTags.has(tag)) selectedTags.delete(tag);
+    else selectedTags.add(tag);
+    renderTags();
+  }
+
+  function addCustomTag() {
+    const inp = document.getElementById('custom-tag-input');
+    const val = inp.value.trim();
+    if (!val) return;
+    if (!defaultTags.includes(val)) defaultTags.push(val);
+    selectedTags.add(val);
+    inp.value = '';
+    renderTags();
+  }
+
+  // ---------- Color palette ----------
+  let swatches = ['#F2EFE9', '#9CA9A0', '#1F1E1B'];
+
+  function renderSwatches() {
+    const row = document.getElementById('palette-row');
+    row.innerHTML = '';
+    swatches.forEach((hex, i) => {
+      const group = document.createElement('div');
+      group.className = 'swatch-input-group';
+      group.innerHTML = `
+        <input type="color" class="swatch-color" value="${isValidHex(hex) ? hex : '#888888'}" onchange="updateSwatchColor(${i}, this.value)">
+        <input type="text" class="swatch-hex" value="${hex}" maxlength="7" oninput="updateSwatchHex(${i}, this.value)">
+        <button class="swatch-remove" onclick="removeSwatch(${i})">×</button>
+      `;
+      row.appendChild(group);
+    });
+  }
+
+  function isValidHex(h) { return /^#([0-9A-Fa-f]{3}){1,2}$/.test(h); }
+
+  function updateSwatchColor(i, val) { swatches[i] = val.toUpperCase(); renderSwatches(); }
+  function updateSwatchHex(i, val) {
+    if (!val.startsWith('#')) val = '#' + val;
+    swatches[i] = val.toUpperCase();
+  }
+  function removeSwatch(i) { swatches.splice(i, 1); renderSwatches(); }
+  function addSwatch() { swatches.push('#888888'); renderSwatches(); }
+
+  // ---------- Mode ----------
   function setMode(m, btn) {
     currentMode = m;
     document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
@@ -638,6 +763,7 @@ WaveCart"></textarea>
 
     if (m === 'logo') {
       lf.style.display = 'flex'; mf.style.display = 'none';
+      lbl.firstChild ? lbl.childNodes[0].textContent = 'Style parameters — logo' : null;
       lbl.textContent = 'Style parameters — logo';
     } else if (m === 'mascot') {
       lf.style.display = 'none'; mf.style.display = 'flex';
@@ -670,26 +796,57 @@ WaveCart"></textarea>
     document.getElementById('brand-count').textContent = n + (n === 1 ? ' brand' : ' brands');
   });
 
-  function buildLogoPrompt(brand) {
-    const industry = getVal('industry');
-    const ctx = industry === 'General / any' ? '' : ` for ${industry} industry`;
-    return `Logo design for "${brand}"${ctx}. Brand personality: ${getVal('personality')}. Logo type: ${getVal('logo-type')}. Visual style: ${getVal('vstyle')}. Shape language: ${getVal('shape')}. Color palette: ${getVal('color')}. Typeface tone: ${getVal('typeface')}. Finish: ${getVal('finish')}. Background: ${getVal('bg')}. ${getVal('quality')}.`;
+  function buildContextStrings() {
+    const tags = Array.from(selectedTags);
+    const palette = swatches.filter(isValidHex);
+    const extra = document.getElementById('extra-prompt').value.trim();
+    return { tags, palette, extra };
   }
 
-  function buildMascotPrompt(brand) {
+  function buildLogoPrompt(brand, ctx) {
     const industry = getVal('industry');
-    const ctx = industry === 'General / any' ? '' : ` for ${industry} brand`;
-    return `Mascot character for "${brand}"${ctx}. Brand personality: ${getVal('personality')}. Mascot type: ${getVal('mascot-type')}. Art style: ${getVal('mascot-artstyle')}. Expression & pose: ${getVal('mascot-pose')}. Color mood: ${getVal('mascot-color')}. Background: ${getVal('mascot-bg')}. ${getVal('quality')}.`;
+    const industryCtx = industry === 'General / any' ? '' : ` for ${industry} industry`;
+    let parts = [`Logo design for "${brand}"${industryCtx}.`];
+    if (ctx.tags.length) parts.push(`Brand personality: ${ctx.tags.join(', ')}.`);
+    parts.push(`Logo type: ${getVal('logo-type')}.`);
+    parts.push(`Visual style: ${getVal('vstyle')}.`);
+    parts.push(`Shape language: ${getVal('shape')}.`);
+    if (ctx.palette.length) parts.push(`Color palette (exact hex): ${ctx.palette.join(', ')}.`);
+    parts.push(`Typeface tone: ${getVal('typeface')}.`);
+    parts.push(`Finish: ${getVal('finish')}.`);
+    parts.push(`Background: ${getVal('bg')}.`);
+    parts.push(getVal('quality') + '.');
+    if (ctx.extra) parts.push(`Additional instructions: ${ctx.extra}`);
+    return parts.join(' ');
+  }
+
+  function buildMascotPrompt(brand, ctx) {
+    const industry = getVal('industry');
+    const industryCtx = industry === 'General / any' ? '' : ` for ${industry} brand`;
+    let parts = [`Mascot character for "${brand}"${industryCtx}.`];
+    if (ctx.tags.length) parts.push(`Brand personality: ${ctx.tags.join(', ')}.`);
+    parts.push(`Mascot type: ${getVal('mascot-type')}.`);
+    parts.push(`Art style: ${getVal('mascot-artstyle')}.`);
+    parts.push(`Expression & pose: ${getVal('mascot-pose')}.`);
+    if (ctx.palette.length) parts.push(`Color palette (exact hex): ${ctx.palette.join(', ')}.`);
+    parts.push(`Background: ${getVal('mascot-bg')}.`);
+    parts.push(getVal('quality') + '.');
+    if (ctx.extra) parts.push(`Additional instructions: ${ctx.extra}`);
+    return parts.join(' ');
   }
 
   function generate() {
     const lines = document.getElementById('brand-list').value.split('\n').map(l => l.trim()).filter(Boolean);
     if (!lines.length) { alert('Please enter at least one brand name.'); return; }
 
+    const ctx = buildContextStrings();
+
     const results = lines.map(brand => {
       const obj = { brand };
-      if (currentMode === 'logo' || currentMode === 'both') obj.logo_prompt = buildLogoPrompt(brand);
-      if (currentMode === 'mascot' || currentMode === 'both') obj.mascot_prompt = buildMascotPrompt(brand);
+      if (ctx.tags.length) obj.personality = ctx.tags;
+      if (ctx.palette.length) obj.color_palette = ctx.palette;
+      if (currentMode === 'logo' || currentMode === 'both') obj.logo_prompt = buildLogoPrompt(brand, ctx);
+      if (currentMode === 'mascot' || currentMode === 'both') obj.mascot_prompt = buildMascotPrompt(brand, ctx);
       return obj;
     });
 
@@ -712,6 +869,10 @@ WaveCart"></textarea>
       }, 2000);
     });
   }
+
+  // init
+  renderTags();
+  renderSwatches();
 </script>
 </body>
 </html>
