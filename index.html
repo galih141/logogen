@@ -173,7 +173,6 @@
   }
   textarea::placeholder { color: var(--text-hint); font-family: 'DM Mono', monospace; }
   textarea:focus { border-color: var(--border-light); }
-  #brand-list { min-height: 90px; }
   #brand-story { min-height: 80px; }
   #extra-prompt { min-height: 70px; }
 
@@ -292,23 +291,6 @@
   .logo-fields, .mascot-fields { display: flex; flex-direction: column; gap: 10px; }
   .mascot-fields { display: none; }
 
-  .gen-btn {
-    width: 100%;
-    padding: 13px;
-    font-family: 'Syne', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    border: none;
-    border-radius: var(--radius-sm);
-    background: var(--accent);
-    color: #fff;
-    cursor: pointer;
-    transition: background 0.15s, transform 0.1s;
-  }
-  .gen-btn:hover { background: var(--accent-hover); }
-  .gen-btn:active { transform: scale(0.98); }
-
   .output-area { display: none; flex-direction: column; gap: 8px; }
   .output-area.show { display: flex; }
 
@@ -332,19 +314,21 @@
 
   .copy-btn {
     width: 100%;
-    padding: 9px;
+    padding: 13px;
     font-family: 'Syne', sans-serif;
-    font-size: 13px;
-    font-weight: 500;
-    border: 1px solid var(--border-light);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: none;
     border-radius: var(--radius-sm);
-    background: transparent;
-    color: var(--text-muted);
+    background: var(--accent);
+    color: #fff;
     cursor: pointer;
-    transition: all 0.15s;
+    transition: background 0.15s, transform 0.1s;
   }
-  .copy-btn:hover { background: var(--surface2); color: var(--text); }
-  .copy-btn.copied { border-color: var(--green); color: var(--green); }
+  .copy-btn:hover { background: var(--accent-hover); }
+  .copy-btn:active { transform: scale(0.98); }
+  .copy-btn.copied { background: var(--green); }
 
   .full-width-card { max-width: 1000px; margin: 16px auto 0; }
 
@@ -388,14 +372,8 @@
     <div class="card-label">Brand brief</div>
 
     <div class="field">
-      <label>Brand / project names — one per line</label>
-      <textarea id="brand-list" placeholder="Solene Lab
-Kopi Nusantara
-BakuBot"></textarea>
-      <div class="count-row">
-        <span class="count-num" id="brand-count">0 brands</span>
-        <span class="count-text">Works best with 1–20 per batch</span>
-      </div>
+      <label>Brand / project name</label>
+      <input type="text" id="brand-name" placeholder="e.g. Solene Lab">
     </div>
 
     <div class="field">
@@ -412,21 +390,21 @@ BakuBot"></textarea>
     <div class="field">
       <label>Industry / context</label>
       <select id="industry" onchange="toggleCustom('industry', this)">
-        <option>General / any</option>
-        <option>Tech &amp; software</option>
-        <option>Food &amp; beverage</option>
-        <option>Fashion &amp; beauty</option>
-        <option>Skincare &amp; cosmetics</option>
-        <option>Finance &amp; banking</option>
-        <option>Health &amp; wellness</option>
-        <option>Education</option>
-        <option>Sports &amp; fitness</option>
-        <option>Creative &amp; media</option>
-        <option>Gaming</option>
-        <option>Real estate</option>
-        <option>Travel &amp; hospitality</option>
-        <option>E-commerce &amp; retail</option>
-        <option value="__other__">Other — type your own</option>
+        <option value="General / any">1. General / any</option>
+        <option value="Tech &amp; software">2. Tech &amp; software</option>
+        <option value="Food &amp; beverage">3. Food &amp; beverage</option>
+        <option value="Fashion &amp; beauty">4. Fashion &amp; beauty</option>
+        <option value="Skincare &amp; cosmetics">5. Skincare &amp; cosmetics</option>
+        <option value="Finance &amp; banking">6. Finance &amp; banking</option>
+        <option value="Health &amp; wellness">7. Health &amp; wellness</option>
+        <option value="Education">8. Education</option>
+        <option value="Sports &amp; fitness">9. Sports &amp; fitness</option>
+        <option value="Creative &amp; media">10. Creative &amp; media</option>
+        <option value="Gaming">11. Gaming</option>
+        <option value="Real estate">12. Real estate</option>
+        <option value="Travel &amp; hospitality">13. Travel &amp; hospitality</option>
+        <option value="E-commerce &amp; retail">14. E-commerce &amp; retail</option>
+        <option value="__other__">15. Other — type your own</option>
       </select>
       <div class="custom-input" id="industry-custom">
         <input type="text" placeholder="Describe the industry...">
@@ -471,13 +449,13 @@ BakuBot"></textarea>
       <div class="field">
         <label>Logo type</label>
         <select id="logo-type" onchange="toggleCustom('logo-type', this)">
-          <option>Wordmark — brand name as styled text only</option>
-          <option>Lettermark — initials or abbreviation</option>
-          <option>Pictorial mark — icon or symbol only</option>
-          <option selected>Combination mark — icon + wordmark</option>
-          <option>Emblem / badge — icon enclosed in a shape</option>
-          <option>Abstract mark — non-literal geometric form</option>
-          <option value="__other__">Other — type your own</option>
+          <option value="Wordmark — brand name as styled text only">1. Wordmark — brand name as styled text only</option>
+          <option value="Lettermark — initials or abbreviation">2. Lettermark — initials or abbreviation</option>
+          <option value="Pictorial mark — icon or symbol only">3. Pictorial mark — icon or symbol only</option>
+          <option selected value="Combination mark — icon + wordmark">4. Combination mark — icon + wordmark</option>
+          <option value="Emblem / badge — icon enclosed in a shape">5. Emblem / badge — icon enclosed in a shape</option>
+          <option value="Abstract mark — non-literal geometric form">6. Abstract mark — non-literal geometric form</option>
+          <option value="__other__">7. Other — type your own</option>
         </select>
         <div class="custom-input" id="logo-type-custom">
           <input type="text" placeholder="Describe the logo type...">
@@ -488,27 +466,27 @@ BakuBot"></textarea>
         <div class="field">
           <label>Visual style</label>
           <select id="vstyle" onchange="toggleCustom('vstyle', this)">
-            <option>Minimalist flat</option>
-            <option selected>Clean modern</option>
-            <option>Bold graphic</option>
-            <option>Vintage &amp; retro</option>
-            <option>Luxury &amp; elegant</option>
-            <option>Geometric tech</option>
-            <option>Organic &amp; hand-drawn</option>
-            <option>Playful &amp; cartoon</option>
-            <option>Editorial &amp; clinical</option>
-            <option>Corporate &amp; formal</option>
-            <option>Brutalist &amp; raw</option>
-            <option>Art deco</option>
-            <option>Y2K &amp; cybercore</option>
-            <option>Watercolor &amp; painterly</option>
-            <option>Line art &amp; monoline</option>
-            <option>Streetwear &amp; grunge</option>
-            <option>Nature-inspired &amp; botanical</option>
-            <option>Futuristic &amp; sci-fi</option>
-            <option>Hand-lettered &amp; artisanal</option>
-            <option>Swiss / international typographic</option>
-            <option value="__other__">Other — type your own</option>
+            <option value="Minimalist flat">1. Minimalist flat</option>
+            <option selected value="Clean modern">2. Clean modern</option>
+            <option value="Bold graphic">3. Bold graphic</option>
+            <option value="Vintage &amp; retro">4. Vintage &amp; retro</option>
+            <option value="Luxury &amp; elegant">5. Luxury &amp; elegant</option>
+            <option value="Geometric tech">6. Geometric tech</option>
+            <option value="Organic &amp; hand-drawn">7. Organic &amp; hand-drawn</option>
+            <option value="Playful &amp; cartoon">8. Playful &amp; cartoon</option>
+            <option value="Editorial &amp; clinical">9. Editorial &amp; clinical</option>
+            <option value="Corporate &amp; formal">10. Corporate &amp; formal</option>
+            <option value="Brutalist &amp; raw">11. Brutalist &amp; raw</option>
+            <option value="Art deco">12. Art deco</option>
+            <option value="Y2K &amp; cybercore">13. Y2K &amp; cybercore</option>
+            <option value="Watercolor &amp; painterly">14. Watercolor &amp; painterly</option>
+            <option value="Line art &amp; monoline">15. Line art &amp; monoline</option>
+            <option value="Streetwear &amp; grunge">16. Streetwear &amp; grunge</option>
+            <option value="Nature-inspired &amp; botanical">17. Nature-inspired &amp; botanical</option>
+            <option value="Futuristic &amp; sci-fi">18. Futuristic &amp; sci-fi</option>
+            <option value="Hand-lettered &amp; artisanal">19. Hand-lettered &amp; artisanal</option>
+            <option value="Swiss / international typographic">20. Swiss / international typographic</option>
+            <option value="__other__">21. Other — type your own</option>
           </select>
           <div class="custom-input" id="vstyle-custom">
             <input type="text" placeholder="Describe the visual style...">
@@ -517,22 +495,22 @@ BakuBot"></textarea>
         <div class="field">
           <label>Shape language</label>
           <select id="shape" onchange="toggleCustom('shape', this)">
-            <option selected>Geometric &amp; structured</option>
-            <option>Rounded &amp; soft</option>
-            <option>Angular &amp; sharp</option>
-            <option>Circular / radial</option>
-            <option>Symmetrical</option>
-            <option>Asymmetric &amp; dynamic</option>
-            <option>Organic &amp; fluid</option>
-            <option>Hexagonal &amp; modular</option>
-            <option>Negative space &amp; clever overlap</option>
-            <option>Linear &amp; monoline</option>
-            <option>Layered &amp; overlapping</option>
-            <option>Crest / shield-shaped</option>
-            <option>Spiral &amp; concentric</option>
-            <option>Faceted &amp; crystalline</option>
-            <option>Irregular &amp; freeform</option>
-            <option value="__other__">Other — type your own</option>
+            <option selected value="Geometric &amp; structured">1. Geometric &amp; structured</option>
+            <option value="Rounded &amp; soft">2. Rounded &amp; soft</option>
+            <option value="Angular &amp; sharp">3. Angular &amp; sharp</option>
+            <option value="Circular / radial">4. Circular / radial</option>
+            <option value="Symmetrical">5. Symmetrical</option>
+            <option value="Asymmetric &amp; dynamic">6. Asymmetric &amp; dynamic</option>
+            <option value="Organic &amp; fluid">7. Organic &amp; fluid</option>
+            <option value="Hexagonal &amp; modular">8. Hexagonal &amp; modular</option>
+            <option value="Negative space &amp; clever overlap">9. Negative space &amp; clever overlap</option>
+            <option value="Linear &amp; monoline">10. Linear &amp; monoline</option>
+            <option value="Layered &amp; overlapping">11. Layered &amp; overlapping</option>
+            <option value="Crest / shield-shaped">12. Crest / shield-shaped</option>
+            <option value="Spiral &amp; concentric">13. Spiral &amp; concentric</option>
+            <option value="Faceted &amp; crystalline">14. Faceted &amp; crystalline</option>
+            <option value="Irregular &amp; freeform">15. Irregular &amp; freeform</option>
+            <option value="__other__">16. Other — type your own</option>
           </select>
           <div class="custom-input" id="shape-custom">
             <input type="text" placeholder="Describe the shape language...">
@@ -544,27 +522,27 @@ BakuBot"></textarea>
         <div class="field">
           <label>Typeface tone</label>
           <select id="typeface" onchange="toggleCustom('typeface', this)">
-            <option selected>Clean sans-serif</option>
-            <option>Bold condensed sans</option>
-            <option>Bold condensed serif</option>
-            <option>Geometric sans</option>
-            <option>Humanist sans</option>
-            <option>Classic serif</option>
-            <option>Editorial serif</option>
-            <option>Slab serif</option>
-            <option>Didone / high-contrast serif</option>
-            <option>Transitional serif</option>
-            <option>Condensed grotesk</option>
-            <option>Extended / wide sans</option>
-            <option>Script &amp; handwritten</option>
-            <option>Calligraphic script</option>
-            <option>Display &amp; decorative</option>
-            <option>Blackletter / gothic</option>
-            <option>Monospace / tech</option>
-            <option>Retro display</option>
-            <option>Variable weight / fluid type</option>
-            <option>No text — icon only</option>
-            <option value="__other__">Other — type your own</option>
+            <option selected value="Clean sans-serif">1. Clean sans-serif</option>
+            <option value="Bold condensed sans">2. Bold condensed sans</option>
+            <option value="Bold condensed serif">3. Bold condensed serif</option>
+            <option value="Geometric sans">4. Geometric sans</option>
+            <option value="Humanist sans">5. Humanist sans</option>
+            <option value="Classic serif">6. Classic serif</option>
+            <option value="Editorial serif">7. Editorial serif</option>
+            <option value="Slab serif">8. Slab serif</option>
+            <option value="Didone / high-contrast serif">9. Didone / high-contrast serif</option>
+            <option value="Transitional serif">10. Transitional serif</option>
+            <option value="Condensed grotesk">11. Condensed grotesk</option>
+            <option value="Extended / wide sans">12. Extended / wide sans</option>
+            <option value="Script &amp; handwritten">13. Script &amp; handwritten</option>
+            <option value="Calligraphic script">14. Calligraphic script</option>
+            <option value="Display &amp; decorative">15. Display &amp; decorative</option>
+            <option value="Blackletter / gothic">16. Blackletter / gothic</option>
+            <option value="Monospace / tech">17. Monospace / tech</option>
+            <option value="Retro display">18. Retro display</option>
+            <option value="Variable weight / fluid type">19. Variable weight / fluid type</option>
+            <option value="No text — icon only">20. No text — icon only</option>
+            <option value="__other__">21. Other — type your own</option>
           </select>
           <div class="custom-input" id="typeface-custom">
             <input type="text" placeholder="Describe the typeface...">
@@ -573,23 +551,23 @@ BakuBot"></textarea>
         <div class="field">
           <label>Finish &amp; texture</label>
           <select id="finish" onchange="toggleCustom('finish', this)">
-            <option selected>Flat vector — no texture</option>
-            <option>Subtle depth / 2.5D</option>
-            <option>Embossed / engraved look</option>
-            <option>Rough &amp; textured grain</option>
-            <option>Stamp &amp; distressed ink</option>
-            <option>Metallic sheen</option>
-            <option>Foil / holographic</option>
-            <option>Matte paper texture</option>
-            <option>Glossy &amp; reflective</option>
-            <option>Hand-painted brushstroke</option>
-            <option>Risograph / halftone print</option>
-            <option>Glass &amp; translucent</option>
-            <option>Neon glow</option>
-            <option>Chalk / pencil sketch texture</option>
-            <option>Woodcut / linocut print</option>
-            <option>Soft shadow &amp; subtle gradient</option>
-            <option value="__other__">Other — type your own</option>
+            <option selected value="Flat vector — no texture">1. Flat vector — no texture</option>
+            <option value="Subtle depth / 2.5D">2. Subtle depth / 2.5D</option>
+            <option value="Embossed / engraved look">3. Embossed / engraved look</option>
+            <option value="Rough &amp; textured grain">4. Rough &amp; textured grain</option>
+            <option value="Stamp &amp; distressed ink">5. Stamp &amp; distressed ink</option>
+            <option value="Metallic sheen">6. Metallic sheen</option>
+            <option value="Foil / holographic">7. Foil / holographic</option>
+            <option value="Matte paper texture">8. Matte paper texture</option>
+            <option value="Glossy &amp; reflective">9. Glossy &amp; reflective</option>
+            <option value="Hand-painted brushstroke">10. Hand-painted brushstroke</option>
+            <option value="Risograph / halftone print">11. Risograph / halftone print</option>
+            <option value="Glass &amp; translucent">12. Glass &amp; translucent</option>
+            <option value="Neon glow">13. Neon glow</option>
+            <option value="Chalk / pencil sketch texture">14. Chalk / pencil sketch texture</option>
+            <option value="Woodcut / linocut print">15. Woodcut / linocut print</option>
+            <option value="Soft shadow &amp; subtle gradient">16. Soft shadow &amp; subtle gradient</option>
+            <option value="__other__">17. Other — type your own</option>
           </select>
           <div class="custom-input" id="finish-custom">
             <input type="text" placeholder="Describe the finish...">
@@ -600,12 +578,12 @@ BakuBot"></textarea>
       <div class="field">
         <label>Background</label>
         <select id="bg" onchange="toggleCustom('bg', this)">
-          <option selected>Transparent PNG</option>
-          <option>White background</option>
-          <option>Black background</option>
-          <option>Dark card mockup</option>
-          <option>Brand color background</option>
-          <option value="__other__">Other — type your own</option>
+          <option selected value="Transparent PNG">1. Transparent PNG</option>
+          <option value="White background">2. White background</option>
+          <option value="Black background">3. Black background</option>
+          <option value="Dark card mockup">4. Dark card mockup</option>
+          <option value="Brand color background">5. Brand color background</option>
+          <option value="__other__">6. Other — type your own</option>
         </select>
         <div class="custom-input" id="bg-custom">
           <input type="text" placeholder="Describe the background...">
@@ -618,14 +596,14 @@ BakuBot"></textarea>
       <div class="field">
         <label>Mascot type</label>
         <select id="mascot-type" onchange="toggleCustom('mascot-type', this)">
-          <option selected>Animal — stylized creature</option>
-          <option>Human character</option>
-          <option>Robot / android</option>
-          <option>Monster &amp; creature</option>
-          <option>Object brought to life</option>
-          <option>Mythical / fantasy being</option>
-          <option>Abstract shape character</option>
-          <option value="__other__">Other — type your own</option>
+          <option selected value="Animal — stylized creature">1. Animal — stylized creature</option>
+          <option value="Human character">2. Human character</option>
+          <option value="Robot / android">3. Robot / android</option>
+          <option value="Monster &amp; creature">4. Monster &amp; creature</option>
+          <option value="Object brought to life">5. Object brought to life</option>
+          <option value="Mythical / fantasy being">6. Mythical / fantasy being</option>
+          <option value="Abstract shape character">7. Abstract shape character</option>
+          <option value="__other__">8. Other — type your own</option>
         </select>
         <div class="custom-input" id="mascot-type-custom">
           <input type="text" placeholder="Describe the mascot type...">
@@ -636,15 +614,15 @@ BakuBot"></textarea>
         <div class="field">
           <label>Art style</label>
           <select id="mascot-artstyle" onchange="toggleCustom('mascot-artstyle', this)">
-            <option selected>Flat cartoon</option>
-            <option>Chibi / super-deformed</option>
-            <option>Bold line art</option>
-            <option>Pixel art</option>
-            <option>3D rendered look</option>
-            <option>Hand-drawn sketch</option>
-            <option>Pop art style</option>
-            <option>Sticker / badge art</option>
-            <option value="__other__">Other — type your own</option>
+            <option selected value="Flat cartoon">1. Flat cartoon</option>
+            <option value="Chibi / super-deformed">2. Chibi / super-deformed</option>
+            <option value="Bold line art">3. Bold line art</option>
+            <option value="Pixel art">4. Pixel art</option>
+            <option value="3D rendered look">5. 3D rendered look</option>
+            <option value="Hand-drawn sketch">6. Hand-drawn sketch</option>
+            <option value="Pop art style">7. Pop art style</option>
+            <option value="Sticker / badge art">8. Sticker / badge art</option>
+            <option value="__other__">9. Other — type your own</option>
           </select>
           <div class="custom-input" id="mascot-artstyle-custom">
             <input type="text" placeholder="Describe the art style...">
@@ -653,15 +631,15 @@ BakuBot"></textarea>
         <div class="field">
           <label>Expression &amp; pose</label>
           <select id="mascot-pose" onchange="toggleCustom('mascot-pose', this)">
-            <option selected>Friendly wave</option>
-            <option>Confident &amp; heroic stance</option>
-            <option>Playful jump</option>
-            <option>Thinking / curious</option>
-            <option>Thumbs up</option>
-            <option>Running / dynamic action</option>
-            <option>Neutral front-facing</option>
-            <option>Winking &amp; smiling</option>
-            <option value="__other__">Other — type your own</option>
+            <option selected value="Friendly wave">1. Friendly wave</option>
+            <option value="Confident &amp; heroic stance">2. Confident &amp; heroic stance</option>
+            <option value="Playful jump">3. Playful jump</option>
+            <option value="Thinking / curious">4. Thinking / curious</option>
+            <option value="Thumbs up">5. Thumbs up</option>
+            <option value="Running / dynamic action">6. Running / dynamic action</option>
+            <option value="Neutral front-facing">7. Neutral front-facing</option>
+            <option value="Winking &amp; smiling">8. Winking &amp; smiling</option>
+            <option value="__other__">9. Other — type your own</option>
           </select>
           <div class="custom-input" id="mascot-pose-custom">
             <input type="text" placeholder="Describe the pose or expression...">
@@ -672,12 +650,12 @@ BakuBot"></textarea>
       <div class="field">
         <label>Background</label>
         <select id="mascot-bg" onchange="toggleCustom('mascot-bg', this)">
-          <option selected>Transparent PNG</option>
-          <option>White background</option>
-          <option>Circular badge frame</option>
-          <option>Dark background</option>
-          <option>Brand color fill</option>
-          <option value="__other__">Other — type your own</option>
+          <option selected value="Transparent PNG">1. Transparent PNG</option>
+          <option value="White background">2. White background</option>
+          <option value="Circular badge frame">3. Circular badge frame</option>
+          <option value="Dark background">4. Dark background</option>
+          <option value="Brand color fill">5. Brand color fill</option>
+          <option value="__other__">6. Other — type your own</option>
         </select>
         <div class="custom-input" id="mascot-bg-custom">
           <input type="text" placeholder="Describe the background...">
@@ -690,31 +668,30 @@ BakuBot"></textarea>
     <div class="field">
       <label>Extra quality tags</label>
       <select id="quality" onchange="toggleCustom('quality', this)">
-        <option>vector art, clean lines, scalable, professional, high fidelity</option>
-        <option>ultra detailed, sharp render, 4K quality, professional design asset</option>
-        <option>Adobe Illustrator style, print-ready, crisp edges</option>
-        <option>sticker-ready, thick outline, no background, high contrast</option>
-        <option value="__other__">Other — type your own</option>
+        <option value="vector art, clean lines, scalable, professional, high fidelity">1. vector art, clean lines, scalable, professional, high fidelity</option>
+        <option value="ultra detailed, sharp render, 4K quality, professional design asset">2. ultra detailed, sharp render, 4K quality, professional design asset</option>
+        <option value="Adobe Illustrator style, print-ready, crisp edges">3. Adobe Illustrator style, print-ready, crisp edges</option>
+        <option value="sticker-ready, thick outline, no background, high contrast">4. sticker-ready, thick outline, no background, high contrast</option>
+        <option value="__other__">5. Other — type your own</option>
       </select>
       <div class="custom-input" id="quality-custom">
         <input type="text" placeholder="Add custom quality tags...">
       </div>
     </div>
-  </div>
 
-  <!-- FULL WIDTH: Additional prompt + Generate -->
-  <div class="card full-width-card" style="grid-column: 1 / -1;">
-    <div class="card-label">Additional instructions</div>
+    <hr class="divider">
+
     <div class="field">
       <label>Anything else to add? <span style="color:var(--text-hint); font-weight:400;">— optional, free text</span></label>
       <textarea id="extra-prompt" placeholder="e.g. Include a dropper bottle silhouette as a subtle motif. Avoid anything that looks like a leaf. Keep negative space generous."></textarea>
     </div>
+  </div>
 
-    <button class="gen-btn" onclick="generate()">Generate prompts →</button>
-
+  <!-- FULL WIDTH: Output -->
+  <div class="card full-width-card" style="grid-column: 1 / -1;">
     <div class="output-area" id="output-area">
-      <div class="output-box" id="output-box"></div>
       <button class="copy-btn" id="copy-btn" onclick="copyOutput()">Copy to clipboard</button>
+      <div class="output-box" id="output-box"></div>
     </div>
   </div>
 </div>
@@ -745,6 +722,7 @@ BakuBot"></textarea>
     if (selectedTags.has(tag)) selectedTags.delete(tag);
     else selectedTags.add(tag);
     renderTags();
+    generate();
   }
 
   function addCustomTag() {
@@ -755,6 +733,7 @@ BakuBot"></textarea>
     selectedTags.add(val);
     inp.value = '';
     renderTags();
+    generate();
   }
 
   // ---------- Color palette ----------
@@ -777,13 +756,14 @@ BakuBot"></textarea>
 
   function isValidHex(h) { return /^#([0-9A-Fa-f]{3}){1,2}$/.test(h); }
 
-  function updateSwatchColor(i, val) { swatches[i] = val.toUpperCase(); renderSwatches(); }
+  function updateSwatchColor(i, val) { swatches[i] = val.toUpperCase(); renderSwatches(); generate(); }
   function updateSwatchHex(i, val) {
     if (!val.startsWith('#')) val = '#' + val;
     swatches[i] = val.toUpperCase();
+    generate();
   }
-  function removeSwatch(i) { swatches.splice(i, 1); renderSwatches(); }
-  function addSwatch() { swatches.push('#888888'); renderSwatches(); }
+  function removeSwatch(i) { swatches.splice(i, 1); renderSwatches(); generate(); }
+  function addSwatch() { swatches.push('#888888'); renderSwatches(); generate(); }
 
   // ---------- Mode ----------
   function setMode(m, btn) {
@@ -806,6 +786,7 @@ BakuBot"></textarea>
       lf.style.display = 'flex'; mf.style.display = 'flex';
       lbl.textContent = 'Style parameters — logo + mascot';
     }
+    generate();
   }
 
   function toggleCustom(id, sel) {
@@ -823,12 +804,6 @@ BakuBot"></textarea>
     }
     return sel.value;
   }
-
-  document.getElementById('brand-list').addEventListener('input', function () {
-    const lines = this.value.split('\n').map(l => l.trim()).filter(Boolean);
-    const n = lines.length;
-    document.getElementById('brand-count').textContent = n + (n === 1 ? ' brand' : ' brands');
-  });
 
   function buildContextStrings() {
     const tags = Array.from(selectedTags);
@@ -870,23 +845,25 @@ BakuBot"></textarea>
   }
 
   function generate() {
-    const lines = document.getElementById('brand-list').value.split('\n').map(l => l.trim()).filter(Boolean);
-    if (!lines.length) { alert('Please enter at least one brand name.'); return; }
+    const brand = document.getElementById('brand-name').value.trim();
+    const area = document.getElementById('output-area');
+    const box = document.getElementById('output-box');
+
+    if (!brand) {
+      area.classList.remove('show');
+      box.textContent = '';
+      return;
+    }
 
     const ctx = buildContextStrings();
 
-    const results = lines.map(brand => {
-      const obj = { brand };
-      if (ctx.tags.length) obj.personality = ctx.tags;
-      if (ctx.palette.length) obj.color_palette = ctx.palette;
-      if (currentMode === 'logo' || currentMode === 'both') obj.logo_prompt = buildLogoPrompt(brand, ctx);
-      if (currentMode === 'mascot' || currentMode === 'both') obj.mascot_prompt = buildMascotPrompt(brand, ctx);
-      return obj;
-    });
+    const result = { brand };
+    if (ctx.tags.length) result.personality = ctx.tags;
+    if (ctx.palette.length) result.color_palette = ctx.palette;
+    if (currentMode === 'logo' || currentMode === 'both') result.logo_prompt = buildLogoPrompt(brand, ctx);
+    if (currentMode === 'mascot' || currentMode === 'both') result.mascot_prompt = buildMascotPrompt(brand, ctx);
 
-    const json = JSON.stringify(results, null, 2);
-    const area = document.getElementById('output-area');
-    const box = document.getElementById('output-box');
+    const json = JSON.stringify(result, null, 2);
     area.classList.add('show');
     box.textContent = json;
   }
@@ -904,9 +881,17 @@ BakuBot"></textarea>
     });
   }
 
+  // ---------- Realtime generation ----------
+  // Catches typing in the brand list / extra instructions / custom "Other" text
+  // fields, plus every select dropdown, without needing a Generate button.
+  const mainEl = document.querySelector('.main');
+  mainEl.addEventListener('input', generate);
+  mainEl.addEventListener('change', generate);
+
   // init
   renderTags();
   renderSwatches();
+  generate();
 </script>
 </body>
 </html>
